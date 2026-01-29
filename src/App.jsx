@@ -13,7 +13,7 @@ const App = () => {
           <StarsCanvas />
         </div>
 
-        <div className='relative z-10 pl-0 md:pl-24 lg:pl-32 min-h-screen' style={{ backgroundColor: '#050816' }}>
+        <div className='relative z-10 pl-0 md:pl-24 lg:pl-32 min-h-screen'>
           <Hero />
           <About />
           <Experience />
