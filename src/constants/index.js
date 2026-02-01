@@ -27,24 +27,28 @@ import {
 
 export const navLinks = [
   {
-    id: "home",
-    title: "Home",
-    path: "/",
-  },
-  {
     id: "about",
     title: "About",
-    path: "/about",
+  },
+  {
+    id: "work",
+    title: "Experience",
   },
   {
     id: "projects",
     title: "Projects",
-    path: "/projects",
+  },
+  {
+    id: "education",
+    title: "Education",
+  },
+  {
+    id: "achievements",
+    title: "Achievements",
   },
   {
     id: "contact",
     title: "Contact",
-    path: "/contact",
   },
 ];
 
@@ -57,7 +61,7 @@ const services = [
     title: "React Native Developer",
     icon: mobile,
   },
-
+ 
 ];
 
 const technologies = [
@@ -131,7 +135,7 @@ const experiences = [
   },
   {
     title: "Advizy.in",
-    company_name: "Full Stack Developer",
+    company_name:  "Full Stack Developer",
     icon: tesla,
     iconBg: "#FFFFFF",
     date: "October 2024 -- June 2025",
