@@ -1,14 +1,19 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 
-import { Navbar, StarsCanvas, Footer } from "./components";
-import { HomePage, AboutPage, ExperiencePage, ProjectsPage, EducationPage, AchievementsPage, ContactPage } from "./pages";
+import { About, Contact, Experience, Feedbacks, Hero, Navbar, Works, StarsCanvas, Footer, Education } from "./components";
+import SEO from "./components/SEO";
 
 const App = () => {
   return (
     <HelmetProvider>
       <BrowserRouter>
         <div className='relative z-0 min-h-screen w-full' style={{ backgroundColor: '#050816' }}>
+          <SEO
+            title="Abhishek Patil - Full Stack Developer | React & Node.js Expert"
+            description="Abhishek Patil is a Full Stack Developer specializing in React.js, Node.js, MongoDB, and modern web technologies. Explore my portfolio of innovative web applications."
+            canonical="/"
+          />
           <Navbar />
 
           {/* Global Stars Background */}
@@ -17,15 +22,13 @@ const App = () => {
           </div>
 
           <div className='relative z-10 pl-0 md:pl-24 lg:pl-32 min-h-screen'>
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/experience" element={<ExperiencePage />} />
-              <Route path="/projects" element={<ProjectsPage />} />
-              <Route path="/education" element={<EducationPage />} />
-              <Route path="/achievements" element={<AchievementsPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-            </Routes>
+            <Hero />
+            <About />
+            <Experience />
+            <Works />
+            <Education />
+            <Feedbacks />
+            <Contact />
             <Footer />
           </div>
         </div>
