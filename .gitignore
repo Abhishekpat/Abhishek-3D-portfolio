@@ -27,3 +27,11 @@ dist-ssr
 
 # vscode
 .vscode
+# written by site/pages.mjs on every build
+/index.html
+/404.html
+/about/
+/experience/
+/achievements/
+/projects/
+/public/sitemap.xml
