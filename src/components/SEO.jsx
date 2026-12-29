@@ -6,7 +6,7 @@ const SEO = ({
     canonical,
     type = 'website'
 }) => {
-    const siteUrl = 'https://abhishekpatil.in';
+    const siteUrl = 'https://www.abhishek-patil.in';
     const fullUrl = canonical ? `${siteUrl}${canonical}` : siteUrl;
 
     return (

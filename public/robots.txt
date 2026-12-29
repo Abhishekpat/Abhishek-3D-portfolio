@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://abhishekpatil.in/sitemap.xml
+Sitemap: https://www.abhishek-patil.in/sitemap.xml
