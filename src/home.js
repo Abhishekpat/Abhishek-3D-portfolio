@@ -86,7 +86,7 @@ async function start() {
   /* ---------- going places ---------- */
   function go(id) { if (id === 'start' || !byId[id]) return false; if (W.mode === 'travel') W.skip(); if (W.open === id && W.mode === 'stop') return true; W.go(id); return true; }
   const home = () => { if (W.mode !== 'board') W.home(); };
-  document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a && !a.classList.contains('skip') && !a.classList.contains('hire') && go(a.getAttribute('href').slice(1))) e.preventDefault(); const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); const g = e.target.closest('[data-group]'); if (g) pick(chosen === g.dataset.group ? null : g.dataset.group); });
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (e.target.closest('#tags')) return e.preventDefault(); if (a && !a.classList.contains('skip') && !a.classList.contains('hire') && go(a.getAttribute('href').slice(1))) e.preventDefault(); const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); const g = e.target.closest('[data-group]'); if (g) pick(chosen === g.dataset.group ? null : g.dataset.group); });
   $('.bar .me').addEventListener('click', (e) => { if (W.mode === 'flat') return; e.preventDefault(); home(); });
   $('#play').addEventListener('click', () => W.begin()); $('#back').addEventListener('click', home);
   $('#auto').addEventListener('click', () => { if (made >= 5) { made = 0; card(null); W.again(); $('#auto').textContent = 'Shoot for me'; $('#tip').textContent = 'From the top.'; } else W.auto(); });
@@ -100,8 +100,8 @@ async function start() {
   const n = (e) => [e.clientX / vw * 2 - 1, 1 - e.clientY / vh * 2], stir = () => { busy = performance.now(); };
   const link = () => stops[W.open]?.querySelector('.go a.btn, .go .btn');
   addEventListener('pointerdown', (e) => {
-    byKey = false; stir(); if (e.button || letter.open || e.target.closest(ui)) return; fingers.set(e.pointerId, e); if (fingers.size === 2) { const [a, b] = [...fingers.values()]; pinch = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); hold = null; return; }
-    const [x, y] = n(e); W.pointer(x, y, true); hold = { id: e.pointerId, x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY, t: performance.now(), vx: 0, vy: 0, far: false, on: W.mode === 'stop' ? W.onScreen(x, y) ? 'screen' : W.overToy(x, y) ? 'toy' : 'air' : W.mode, film: W.film };
+    byKey = false; stir(); const tag = e.target.closest('#tags a')?.hash.slice(1); if (e.button || letter.open || (!tag && e.target.closest(ui))) return; fingers.set(e.pointerId, e); if (fingers.size === 2) { const [a, b] = [...fingers.values()]; pinch = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); hold = null; return; }
+    const [x, y] = n(e); W.pointer(x, y, true); hold = { id: e.pointerId, x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY, t: performance.now(), vx: 0, vy: 0, far: false, tag, on: W.mode === 'stop' ? W.onScreen(x, y) ? 'screen' : W.overToy(x, y) ? 'toy' : 'air' : W.mode, film: W.film };
     try { canvas.setPointerCapture(e.pointerId); } catch {}
   });
   addEventListener('pointermove', (e) => {
@@ -117,11 +117,11 @@ async function start() {
   }, { passive: true });
   const up = (e) => {
     fingers.delete(e.pointerId); if (fingers.size < 2) pinch = 0; if (!hold || hold.id !== e.pointerId) return; const h = hold; hold = null; root.classList.remove('grab'); const [x, y] = n(e); if (e.pointerType === 'touch') W.pointer(0, 0, false);
-    if (h.on === 'hoop') return W.shoot(); if (h.on === 'screen' && h.far) return lean(); if (h.on === 'board' && h.far) { if (performance.now() - h.t < 60) W.fling(h.vx * .0052, h.vy * .0042); return; } if (h.far || e.type === 'pointercancel') return;
+    if (h.on === 'hoop') return W.shoot(); if (h.on === 'screen' && h.far) return lean(); if (h.on === 'board' && h.far) { if (performance.now() - h.t < 60) W.fling(h.vx * .0052, h.vy * .0042); return; } if (h.far || e.type === 'pointercancel') return; if (h.tag) return void go(h.tag);
     if (W.mode === 'flat') return void W.begin(); if (W.mode === 'travel' || W.mode === 'tilting') return W.skip();
     if (W.mode === 'board') { const p = W.pick(x, y); if (p?.id && p.sq !== W.here) go(p.id); else if (p?.id && p.id !== 'shot') go(p.id); else if (p) W.wander(p.sq); else if (chosen) pick(null); } else if (h.on === 'screen') link()?.click();
   };
-  addEventListener('pointerup', up); addEventListener('pointercancel', up); document.addEventListener('mouseleave', () => W.pointer(0, 0, false));
+  addEventListener('dragstart', (e) => { if (e.target.closest?.('#tags')) e.preventDefault(); }); addEventListener('pointerup', up); addEventListener('pointercancel', up); document.addEventListener('mouseleave', () => W.pointer(0, 0, false));
   // No scrolling here: the wheel leans in and out, and the first turn of it tips the board over.
   addEventListener('wheel', (e) => {
     if (letter.open) return; e.preventDefault(); stir(); if (W.mode === 'flat') return void W.begin(); const d = clamp(e.deltaY * (e.deltaMode ? 30 : 1), -140, 140); if (W.mode === 'board') return void W.zoom(Math.exp(-d * (e.ctrlKey ? .009 : .0016)));
